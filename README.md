@@ -30,7 +30,7 @@ three.js and its loaders are vendored in `js-r96/`.
 ```sh
 git clone https://gitlab.com/bozsikarmand/three-js-assignment.git
 cd three-js-assignment
-python3 -m http.server 8000
+python3 -m http.server 8000      # any free port works
 # open http://localhost:8000/
 ```
 
