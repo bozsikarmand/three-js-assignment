@@ -101,7 +101,7 @@ Cloudflare Workers static assets (`wrangler.toml`, worker `bar-armands-dev`, `di
 
 No licence file. All rights reserved. The vendored libraries in `js-r96/` keep their own licences.
 
-Music: Rolemusic, "The Pirate And The Dancer" (Free Music Archive).
+Music (`assets/sound/free.mp3`): Rolemusic, ["The Pirate And The Dancer"](https://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/04_rolemusic_-_the_pirate_and_the_dancer/) (Free Music Archive), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The file is unchanged. The info panel of the scene shows the same credit.
 
 ## Author
 

@@ -101,7 +101,7 @@ Cloudflare Workers static assets (`wrangler.toml`, `bar-armands-dev` worker, `di
 
 Nincs licencfájl. Minden jog fenntartva. A `js-r96/` mappában lévő külső könyvtárak megtartják saját licencüket.
 
-Zene: Rolemusic, „The Pirate And The Dancer” (Free Music Archive).
+Zene (`assets/sound/free.mp3`): Rolemusic, [„The Pirate And The Dancer”](https://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/04_rolemusic_-_the_pirate_and_the_dancer/) (Free Music Archive), licenc: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A fájl változatlan. A jelenet információs panelje ugyanezt a forrásmegjelölést mutatja.
 
 ## Szerző
 
