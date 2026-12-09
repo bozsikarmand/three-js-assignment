@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset=utf-8>
     <title>Armand's Bar</title>
@@ -48,6 +48,24 @@
             color: white;
             opacity: 1.0;
         }
+        #hud {
+            position: absolute;
+            bottom: 9px;
+            right: 9px;
+            z-index: 100;
+            color: white;
+            font: 13px sans-serif;
+        }
+        #hud .lang-switch { margin-left: 10px; }
+        #hud button {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.6);
+            padding: 2px 7px;
+            cursor: pointer;
+            font: inherit;
+        }
+        #hud button[aria-pressed="true"] { background: white; color: black; }
     </style>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 </head>
@@ -1495,37 +1513,80 @@
         };
         // A HTML-ben azert hasznalok wv-t, mert az a virewport szelessegehez igazodik, azaz nem kell amegjeleno szoveget CSS-es media querykkel rendszbalyozni, hanem mehet minden egyszeruen
     </script>
-    <div id="studentText" style="visibility: hidden" font-size="10wv">
-        Informaciok
+    <div id="studentText" style="visibility: hidden" font-size="10wv" data-i18n="infoTitle">
+        Information
     </div>
     <div id="studentInfo" style="visibility: hidden" font-size="10wv">
         <p id="infopanel1" style="visibility: hidden" font-size="10wv">
-            Nev: Bozsik Armand Viktor<br/>
-            Szak: Programtervezo Informatikus <br />
-            Felev: 5 <br />
-            Tanev: 2018/19 <br />
+            <span data-i18n="name">Name</span>: Bozsik Armand Viktor<br/>
+            <span data-i18n="programme">Programme</span>: <span data-i18n="programmeName">Computer Science (BSc)</span><br />
+            <span data-i18n="semester">Semester</span>: 5<br />
+            <span data-i18n="year">Academic year</span>: 2018/19<br />
             <br />
-            Zene: Rolemusic - <a href="https://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/04_rolemusic_-_the_pirate_and_the_dancer/" style="color: inherit">"The Pirate And The Dancer"</a> (Free Music Archive), <a href="https://creativecommons.org/licenses/by/4.0/" style="color: inherit">CC BY 4.0</a>
+            <span data-i18n="music">Music</span>: Rolemusic - <a href="https://freemusicarchive.org/music/Rolemusic/The_Pirate_And_The_Dancer/04_rolemusic_-_the_pirate_and_the_dancer/" style="color: inherit">"The Pirate And The Dancer"</a> (Free Music Archive), <a href="https://creativecommons.org/licenses/by/4.0/" style="color: inherit">CC BY 4.0</a>
         </p>
     </div>
-    <div id="keyText" style="visibility: hidden" font-size="10wv">
-        Hasznalhato billentyuk
+    <div id="keyText" style="visibility: hidden" font-size="10wv" data-i18n="keysTitle">
+        Keys
     </div>
     <div id="keyInfo" style="visibility: hidden" font-size="10wv">
-        <p id="infopanel2" style="visibility: hidden" font-size="10wv">
-            1: Falak eltuntetese <br />
-            2: Falak visszarakasa <br />
-            3: Pontfeny kikapcsolasa <br />
-            4: Pontfeny bekapcsolasa <br />
-            5: A tobbi feny kikapcsolasa <br />
-            6: A tobbi feny bekapcsolasa <br />
-            -: US/UK kiosztason nemitja a zenet <br />
-            +: US/UK kiosztason inditja/folytatja a zenet <br />
-            -: A NumPad-en talalhato gomb. Ugyanazt teszi mint a fenti <br />
-            +: A NumPad-en talahato gomb. Ugyanazt teszi mint a fenti. <br />
-            C: Ajto nyitasa <br />
-            V: Ajto zarasa <br />
-        </p>
+        <p id="infopanel2" style="visibility: hidden" font-size="10wv" data-i18n-html="keys"></p>
     </div>
+    <div id="hud">
+        <span id="hint" data-i18n="hint">Hold F1 for help</span>
+        <span class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button><button type="button" data-lang="hu">HU</button>
+        </span>
+    </div>
+    <script>
+        // Language switch (2026): English and Hungarian overlay texts.
+        var I18N = {
+            en: {
+                title: "Armand's Bar",
+                infoTitle: "Information", name: "Name", programme: "Programme",
+                programmeName: "Computer Science (BSc)", semester: "Semester",
+                year: "Academic year", music: "Music", keysTitle: "Keys",
+                hint: "Hold F1 for help",
+                keys: "1: Hide the walls<br />2: Show the walls<br />3: Point light off<br />4: Point light on<br />" +
+                      "5: Other lights off<br />6: Other lights on<br />-: Pause the music (US/UK layout or NumPad)<br />" +
+                      "+: Play or resume the music (US/UK layout or NumPad)<br />C: Open the door<br />V: Close the door<br />" +
+                      "Mouse: rotate, zoom and pan the camera"
+            },
+            hu: {
+                title: "Armand bárja",
+                infoTitle: "Információk", name: "Név", programme: "Szak",
+                programmeName: "Programtervező informatikus", semester: "Félév",
+                year: "Tanév", music: "Zene", keysTitle: "Használható billentyűk",
+                hint: "Súgó: tartsd lenyomva az F1-et",
+                keys: "1: Falak eltüntetése<br />2: Falak visszarakása<br />3: Pontfény kikapcsolása<br />4: Pontfény bekapcsolása<br />" +
+                      "5: A többi fény kikapcsolása<br />6: A többi fény bekapcsolása<br />-: Zene szüneteltetése (US/UK kiosztás vagy NumPad)<br />" +
+                      "+: Zene indítása, folytatása (US/UK kiosztás vagy NumPad)<br />C: Ajtó nyitása<br />V: Ajtó zárása<br />" +
+                      "Egér: kamera forgatása, nagyítása és mozgatása"
+            }
+        };
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem("lang"); } catch (e) {}
+            var lang = saved || ((navigator.language || "en").toLowerCase().indexOf("hu") === 0 ? "hu" : "en");
+            if (!I18N[lang]) lang = "en";
+            var d = I18N[lang];
+            document.documentElement.lang = lang;
+            document.title = d.title;
+            Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+                el.textContent = d[el.getAttribute("data-i18n")];
+            });
+            Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
+                el.innerHTML = d[el.getAttribute("data-i18n-html")];
+            });
+            Array.prototype.forEach.call(document.querySelectorAll(".lang-switch button"), function (b) {
+                var l = b.getAttribute("data-lang");
+                b.setAttribute("aria-pressed", l === lang ? "true" : "false");
+                b.addEventListener("click", function () {
+                    try { localStorage.setItem("lang", l); } catch (e) {}
+                    location.reload();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

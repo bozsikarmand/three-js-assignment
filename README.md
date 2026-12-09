@@ -8,7 +8,7 @@ Live: <https://bar.armands.dev>
 
 ## Status
 
-Coursework, completed in 2018/19. In 2026 it was moved to Cloudflare and given this README; the scene itself is unchanged.
+Coursework, completed in 2018/19. In 2026 it was moved to Cloudflare and given this README. The only change to the app since then is an English/Hungarian switch for the overlay texts (bottom right, remembered in `localStorage`; the default follows the browser language); the scene itself is unchanged.
 
 ## Features
 
@@ -50,6 +50,7 @@ Any static server works (for example `npx serve .`). There are no automated test
 |---|---|
 | Mouse drag / wheel | orbit and zoom (TrackballControls) |
 | F1 (hold) | show the info panels: author and course, key list |
+| EN / HU (bottom right) | switch the language of the texts |
 | 1 / 2 | hide / restore the ceiling and two walls |
 | 3 / 4 | point light off / on |
 | 5 / 6 | other lights off / on |

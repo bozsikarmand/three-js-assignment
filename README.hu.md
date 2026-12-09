@@ -8,7 +8,7 @@ Interaktív 3D-s bárhelyiség [three.js](https://threejs.org) r96-tal, számít
 
 ## Állapot
 
-Egyetemi beadandó, 2018/19-ben készült el. 2026-ban átkerült a Cloudflare-re és megkapta ezt a leírást; maga a színtér változatlan.
+Egyetemi beadandó, 2018/19-ben készült el. 2026-ban átkerült a Cloudflare-re és megkapta ezt a leírást. Azóta az alkalmazásban csak egy angol/magyar nyelvváltó készült a feliratokhoz (jobb alul; a választást a `localStorage` őrzi, alapból a böngésző nyelvét követi); maga a színtér változatlan.
 
 ## Funkciók
 
@@ -50,6 +50,7 @@ Bármilyen statikus szerver megfelel (például `npx serve .`). Automatizált te
 |---|---|
 | Egérhúzás / görgő | forgatás és nagyítás (TrackballControls) |
 | F1 (nyomva tartva) | az információs panelek: szerző és szak, billentyűlista |
+| EN / HU (jobb alul) | a feliratok nyelvének váltása |
 | 1 / 2 | a plafon és két fal eltüntetése / visszaállítása |
 | 3 / 4 | pontfény ki / be |
 | 5 / 6 | a többi fény ki / be |
